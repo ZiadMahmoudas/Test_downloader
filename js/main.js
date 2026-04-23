@@ -9,7 +9,8 @@
    CONFIG
 ═══════════════════════════════════════════════ */
 const CONFIG = {
-  apiBase: "https://localhost:7270/api", // Update for production
+  // apiBase: "https://localhost:7270/api", // Update for production
+  apiBase: "https://downloader10.runasp.net/api", // Update for production
   rateLimit: 5, // requests per minute per session
   rateLimitWindow: 60, // seconds
 };
