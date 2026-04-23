@@ -312,7 +312,10 @@ const UrlForm = {
     this.hideResult();
 
     try {
-      const response = await API.post("/video/info", { url: cleanUrl });
+      const response = await API.post("/video/info", {
+        url: cleanUrl,
+        consentGiven: this.consentCb?.checked === true,
+      });
       this.currentData = response.data;
       this.renderResult(response.data);
       this.scrollToResult();
