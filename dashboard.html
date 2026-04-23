@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — VideoVault Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+    <div class="admin-sidebar-logo">
+      <a href="../index.html" style="display:flex;align-items:center;gap:10px;color:var(--color-dark-text);text-decoration:none;font-family:var(--font-display);font-size:1.15rem;">
+        <div class="logo-icon" style="width:28px;height:28px;"><svg viewBox="0 0 20 20" fill="white" style="width:16px;height:16px;"><path d="M3.5 4.5A1.5 1.5 0 015 3h10a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0115 17H5a1.5 1.5 0 01-1.5-1.5v-11zM8.5 8v4l3.5-2-3.5-2z"/></svg></div>
+        VideoVault
+      </a>
+    </div>
+
+    <nav class="admin-nav-group">
+      <div class="admin-nav-label">Main</div>
+      <a href="dashboard.html" class="admin-nav-item active">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"/></svg>
+        Dashboard
+      </a>
+      <a href="requests.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2h11a1 1 0 100-2H3zm0 4a1 1 0 000 2h5a1 1 0 000-2H3zm0 4a1 1 0 100 2h4a1 1 0 100-2H3zm10-4a1 1 0 10-2 0v4.586l-1.293-1.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L13 11.586V7z" clip-rule="evenodd"/></svg>
+        Request Logs
+      </a>
+    </nav>
+
+    <nav class="admin-nav-group" style="margin-top:8px;">
+      <div class="admin-nav-label">Content</div>
+      <a href="platforms.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm12.553.106A1 1 0 0014 7v6a1 1 0 00.553.894l2 1A1 1 0 0018 14V6a1 1 0 00-1.447-.894l-2 1z"/></svg>
+        Platforms
+      </a>
+      <a href="blog-admin.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg>
+        Blog Posts
+      </a>
+    </nav>
+
+
+
+    <div style="margin-top:auto;padding:16px 12px;border-top:1px solid var(--color-dark-border);">
+      <button onclick="adminLogout()" class="admin-nav-item" style="width:100%;color:rgba(240,237,230,.5);">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 4.25A2.25 2.25 0 015.25 2h5.5A2.25 2.25 0 0113 4.25v2a.75.75 0 01-1.5 0v-2a.75.75 0 00-.75-.75h-5.5a.75.75 0 00-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 00.75-.75v-2a.75.75 0 011.5 0v2A2.25 2.25 0 0110.75 18h-5.5A2.25 2.25 0 013 15.75V4.25z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M19 10a.75.75 0 00-.75-.75H8.704l1.048-.943a.75.75 0 10-1.004-1.114l-2.5 2.25a.75.75 0 000 1.114l2.5 2.25a.75.75 0 101.004-1.114l-1.048-.943h9.546A.75.75 0 0019 10z" clip-rule="evenodd"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button id="sidebar-toggle" class="btn-icon btn-ghost" aria-label="Toggle sidebar" style="display:none;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z" clip-rule="evenodd"/></svg>
+        </button>
+        <span class="admin-topbar-title">Dashboard</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:0.8125rem;color:var(--color-text-3);" id="topbar-user">admin@videovault.com</div>
+        <div style="width:32px;height:32px;background:var(--color-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.875rem;">A</div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="admin-content">
+      <div style="margin-bottom:28px;">
+        <h1 style="font-size:1.5rem;margin-bottom:4px;">Welcome back 👋</h1>
+        <p class="t-small t-muted" id="dashboard-date">Loading date…</p>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="grid-4" style="margin-bottom:32px;">
+        <div class="stat-card">
+          <div class="stat-label">Total Requests (Today)</div>
+          <div class="stat-value">1,247</div>
+          <div class="stat-change up">↑ 12% from yesterday</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Successful Fetches</div>
+          <div class="stat-value">1,089</div>
+          <div class="stat-change up">↑ 87.3% success rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Rejected / Errors</div>
+          <div class="stat-value">158</div>
+          <div class="stat-change down">↑ 12.7% failure rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Unread Messages</div>
+          <div class="stat-value">3</div>
+          <div class="stat-change" style="color:var(--color-warning);">⚠ Needs attention</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:28px;margin-bottom:32px;">
+
+        <!-- Recent requests table -->
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--color-border);">
+            <h2 style="font-size:1rem;font-weight:600;">Recent Requests</h2>
+            <a href="requests.html" class="btn btn-ghost btn-sm">View all →</a>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" aria-label="Recent download requests">
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Status</th>
+                  <th>IP</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="recent-requests">
+                <tr><td><span class="badge badge-platform">YouTube</span></td><td><span class="badge badge-success">OK</span></td><td>203.0.113.✦</td><td>2 min ago</td></tr>
+                <tr><td><span class="badge badge-platform">TikTok</span></td><td><span class="badge badge-success">OK</span></td><td>198.51.100.✦</td><td>3 min ago</td></tr>
+                <tr><td><span class="badge badge-platform">Facebook</span></td><td><span class="badge badge-error">Rejected</span></td><td>192.0.2.✦</td><td>5 min ago</td></tr>
+                <tr><td><span class="badge badge-platform">YouTube</span></td><td><span class="badge badge-success">OK</span></td><td>203.0.113.✦</td><td>7 min ago</td></tr>
+                <tr><td><span class="badge badge-platform">Twitter</span></td><td><span class="badge badge-warning">Rate Ltd</span></td><td>198.51.100.✦</td><td>9 min ago</td></tr>
+                <tr><td><span class="badge badge-platform">YouTube</span></td><td><span class="badge badge-success">OK</span></td><td>192.0.2.✦</td><td>11 min ago</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sidebar stats -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+
+          <!-- Platform breakdown -->
+          <div class="card" style="padding:20px;">
+            <h3 style="font-size:0.9rem;font-weight:700;margin-bottom:16px;">Requests by Platform</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-size:0.8125rem;font-weight:500;">YouTube</span>
+                  <span style="font-size:0.8125rem;color:var(--color-text-3);">612 (49%)</span>
+                </div>
+                <div style="height:6px;background:var(--color-surface-2);border-radius:var(--radius-pill);">
+                  <div style="height:100%;width:49%;background:#FF0000;border-radius:var(--radius-pill);"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-size:0.8125rem;font-weight:500;">TikTok</span>
+                  <span style="font-size:0.8125rem;color:var(--color-text-3);">374 (30%)</span>
+                </div>
+                <div style="height:6px;background:var(--color-surface-2);border-radius:var(--radius-pill);">
+                  <div style="height:100%;width:30%;background:#010101;border-radius:var(--radius-pill);"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-size:0.8125rem;font-weight:500;">Facebook</span>
+                  <span style="font-size:0.8125rem;color:var(--color-text-3);">161 (13%)</span>
+                </div>
+                <div style="height:6px;background:var(--color-surface-2);border-radius:var(--radius-pill);">
+                  <div style="height:100%;width:13%;background:#1877F2;border-radius:var(--radius-pill);"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-size:0.8125rem;font-weight:500;">Twitter / X</span>
+                  <span style="font-size:0.8125rem;color:var(--color-text-3);">100 (8%)</span>
+                </div>
+                <div style="height:6px;background:var(--color-surface-2);border-radius:var(--radius-pill);">
+                  <div style="height:100%;width:8%;background:#1DA1F2;border-radius:var(--radius-pill);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+      <!-- Platform status -->
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div style="padding:18px 20px;border-bottom:1px solid var(--color-border);">
+          <h2 style="font-size:1rem;font-weight:600;">Platform Status</h2>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" aria-label="Platform status">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Status</th>
+                <th>Requests (Today)</th>
+                <th>Success Rate</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:600;">▶️ YouTube</td>
+                <td><span class="badge badge-success">Enabled</span></td>
+                <td>612</td>
+                <td>94.2%</td>
+                <td><button class="btn btn-danger btn-sm" onclick="togglePlatform(this,'YouTube')">Disable</button></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">🎵 TikTok</td>
+                <td><span class="badge badge-success">Enabled</span></td>
+                <td>374</td>
+                <td>91.7%</td>
+                <td><button class="btn btn-danger btn-sm" onclick="togglePlatform(this,'TikTok')">Disable</button></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">📘 Facebook</td>
+                <td><span class="badge badge-success">Enabled</span></td>
+                <td>161</td>
+                <td>82.1%</td>
+                <td><button class="btn btn-danger btn-sm" onclick="togglePlatform(this,'Facebook')">Disable</button></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">🐦 Twitter / X</td>
+                <td><span class="badge badge-success">Enabled</span></td>
+                <td>100</td>
+                <td>88.0%</td>
+                <td><button class="btn btn-danger btn-sm" onclick="togglePlatform(this,'Twitter')">Disable</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container" role="live" aria-live="polite"></div>
+
+<script>
+// Auth guard
+(function() {
+  if (!sessionStorage.getItem('vv_admin_auth')) {
+    window.location.href = 'login.html';
+  }
+  const user = sessionStorage.getItem('vv_admin_user');
+  if (user) document.getElementById('topbar-user').textContent = user;
+})();
+
+// Date
+document.getElementById('dashboard-date').textContent =
+  new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+// Logout
+function adminLogout() {
+  sessionStorage.removeItem('vv_admin_auth');
+  sessionStorage.removeItem('vv_admin_user');
+  window.location.href = 'login.html';
+}
+
+// Toggle platform
+function togglePlatform(btn, name) {
+  const badge = btn.closest('tr').querySelector('.badge');
+  const isEnabled = badge.classList.contains('badge-success');
+  if (isEnabled) {
+    badge.className = 'badge badge-error';
+    badge.textContent = 'Disabled';
+    btn.textContent = 'Enable';
+    btn.classList.remove('btn-danger');
+    btn.classList.add('btn-primary');
+  } else {
+    badge.className = 'badge badge-success';
+    badge.textContent = 'Enabled';
+    btn.textContent = 'Disable';
+    btn.classList.remove('btn-primary');
+    btn.classList.add('btn-danger');
+  }
+  showToast(`${name} ${isEnabled ? 'disabled' : 'enabled'} successfully.`, isEnabled ? 'error' : 'success');
+}
+
+// Toast
+function showToast(msg, type = 'success') {
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.innerHTML = `<svg class="toast-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg><span>${msg}</span>`;
+  document.getElementById('toast-container').appendChild(t);
+  setTimeout(() => { t.classList.add('removing'); setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+// Responsive sidebar
+const sidebarToggle = document.getElementById('sidebar-toggle');
+if (window.innerWidth < 768) sidebarToggle.style.display = 'flex';
+sidebarToggle.addEventListener('click', () => {
+  document.getElementById('admin-sidebar').classList.toggle('open');
+});
+</script>
+</body>
+</html>

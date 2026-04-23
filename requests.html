@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Logs — VideoVault Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+    <div class="admin-sidebar-logo">
+      <a href="../index.html" style="display:flex;align-items:center;gap:10px;color:var(--color-dark-text);text-decoration:none;font-family:var(--font-display);font-size:1.15rem;">
+        <div class="logo-icon" style="width:28px;height:28px;"><svg viewBox="0 0 20 20" fill="white" style="width:16px;height:16px;"><path d="M3.5 4.5A1.5 1.5 0 015 3h10a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0115 17H5a1.5 1.5 0 01-1.5-1.5v-11zM8.5 8v4l3.5-2-3.5-2z"/></svg></div>
+        VideoVault
+      </a>
+    </div>
+    <nav class="admin-nav-group">
+      <div class="admin-nav-label">Main</div>
+      <a href="dashboard.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"/></svg>
+        Dashboard
+      </a>
+      <a href="requests.html" class="admin-nav-item active">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2h11a1 1 0 100-2H3zm0 4a1 1 0 000 2h5a1 1 0 000-2H3zm0 4a1 1 0 100 2h4a1 1 0 100-2H3zm10-4a1 1 0 10-2 0v4.586l-1.293-1.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L13 11.586V7z" clip-rule="evenodd"/></svg>
+        Request Logs
+      </a>
+    </nav>
+    <nav class="admin-nav-group" style="margin-top:8px;">
+      <div class="admin-nav-label">Content</div>
+      <a href="platforms.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm12.553.106A1 1 0 0014 7v6a1 1 0 00.553.894l2 1A1 1 0 0018 14V6a1 1 0 00-1.447-.894l-2 1z"/></svg>
+        Platforms
+      </a>
+      <a href="blog-admin.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg>
+        Blog Posts
+      </a>
+      <a href="faqs-admin.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+        FAQs
+      </a>
+      <a href="ads-admin.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h14a1 1 0 001-1V5a1 1 0 00-1-1H3zm5 9.5A1.5 1.5 0 016.5 12v-4A1.5 1.5 0 018 6.5h4A1.5 1.5 0 0113.5 8v4a1.5 1.5 0 01-1.5 1.5H8z"/></svg>
+        Ad Slots
+      </a>
+    </nav>
+    <nav class="admin-nav-group" style="margin-top:8px;">
+      <div class="admin-nav-label">Users & Messages</div>
+      <a href="messages.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3 1h10v1H5V6zm0 3h10v1H5V9zm0 3h6v1H5v-1z" clip-rule="evenodd"/></svg>
+        Contact Messages
+      </a>
+      <a href="audit-logs.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>
+        Audit Logs
+      </a>
+    </nav>
+    <nav class="admin-nav-group" style="margin-top:8px;">
+      <div class="admin-nav-label">System</div>
+      <a href="settings.html" class="admin-nav-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.84 1.804A1 1 0 018.82 1h2.36a1 1 0 01.98.804l.331 1.652a6.993 6.993 0 011.929 1.115l1.598-.54a1 1 0 011.186.447l1.18 2.044a1 1 0 01-.205 1.251l-1.267 1.113a7.047 7.047 0 010 2.228l1.267 1.113a1 1 0 01.206 1.25l-1.18 2.045a1 1 0 01-1.187.447l-1.598-.54a6.993 6.993 0 01-1.929 1.115l-.33 1.652a1 1 0 01-.98.804H8.82a1 1 0 01-.98-.804l-.331-1.652a6.993 6.993 0 01-1.929-1.115l-1.598.54a1 1 0 01-1.186-.447l-1.18-2.044a1 1 0 01.205-1.251l1.267-1.114a7.05 7.05 0 010-2.227L1.821 7.773a1 1 0 01-.206-1.25l1.18-2.045a1 1 0 011.187-.447l1.598.54A6.992 6.992 0 017.51 3.456l.33-1.652zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+        Site Settings
+      </a>
+    </nav>
+    <div style="margin-top:auto;padding:16px 12px;border-top:1px solid var(--color-dark-border);">
+      <button onclick="adminLogout()" class="admin-nav-item" style="width:100%;color:rgba(240,237,230,.5);">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 4.25A2.25 2.25 0 015.25 2h5.5A2.25 2.25 0 0113 4.25v2a.75.75 0 01-1.5 0v-2a.75.75 0 00-.75-.75h-5.5a.75.75 0 00-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 00.75-.75v-2a.75.75 0 011.5 0v2A2.25 2.25 0 0110.75 18h-5.5A2.25 2.25 0 013 15.75V4.25z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M19 10a.75.75 0 00-.75-.75H8.704l1.048-.943a.75.75 0 10-1.004-1.114l-2.5 2.25a.75.75 0 000 1.114l2.5 2.25a.75.75 0 101.004-1.114l-1.048-.943h9.546A.75.75 0 0019 10z" clip-rule="evenodd"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button id="sidebar-toggle" class="btn-icon btn-ghost" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z" clip-rule="evenodd"/></svg>
+        </button>
+        <span class="admin-topbar-title">Request Logs</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:0.8125rem;color:var(--color-text-3);" id="topbar-user">admin@videovault.com</div>
+        <div style="width:32px;height:32px;background:var(--color-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.875rem;">A</div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <!-- Page Header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="font-size:1.5rem;margin-bottom:4px;">Request Logs</h1>
+          <p class="t-small t-muted">All URL processing requests — real-time from the API.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="exportCsv()">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="loadRequests()">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card" style="margin-bottom:20px;padding:16px 20px;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+          <div class="form-group" style="flex:1;min-width:180px;">
+            <label class="form-label">Search IP / URL</label>
+            <input type="text" class="form-input" id="filter-search" placeholder="e.g. 192.168 or youtube.com" oninput="filterTable()">
+          </div>
+          <div class="form-group" style="min-width:140px;">
+            <label class="form-label">Platform</label>
+            <select class="form-input" id="filter-platform" onchange="filterTable()">
+              <option value="">All Platforms</option>
+              <option>YouTube</option>
+              <option>Facebook</option>
+              <option>TikTok</option>
+              <option>X (Twitter)</option>
+              <option>Instagram</option>
+              <option>Vimeo</option>
+            </select>
+          </div>
+          <div class="form-group" style="min-width:130px;">
+            <label class="form-label">Status</label>
+            <select class="form-input" id="filter-status" onchange="filterTable()">
+              <option value="">All</option>
+              <option value="success">Success</option>
+              <option value="failed">Failed</option>
+              <option value="blocked">Blocked</option>
+            </select>
+          </div>
+          <div class="form-group" style="min-width:150px;">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-input" id="filter-date" onchange="filterTable()">
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="clearFilters()" style="margin-bottom:1px;">Clear</button>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="stat-card" style="padding:16px 20px;">
+          <div class="stat-label">Total Today</div>
+          <div class="stat-value" style="font-size:1.75rem;" id="stat-total">—</div>
+        </div>
+        <div class="stat-card" style="padding:16px 20px;">
+          <div class="stat-label">Successful</div>
+          <div class="stat-value" style="font-size:1.75rem;color:var(--color-success);" id="stat-success">—</div>
+        </div>
+        <div class="stat-card" style="padding:16px 20px;">
+          <div class="stat-label">Failed</div>
+          <div class="stat-value" style="font-size:1.75rem;color:var(--color-error);" id="stat-failed">—</div>
+        </div>
+        <div class="stat-card" style="padding:16px 20px;">
+          <div class="stat-label">Blocked / Rate Ltd</div>
+          <div class="stat-value" style="font-size:1.75rem;color:var(--color-warning);" id="stat-blocked">—</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="table-wrapper">
+          <table class="data-table" id="requests-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Timestamp</th>
+                <th>IP Address</th>
+                <th>Platform</th>
+                <th>URL</th>
+                <th>Status</th>
+                <th>Duration</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requests-tbody">
+              <!-- Skeleton rows -->
+              <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--color-text-3);">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                  <svg width="32" height="32" viewBox="0 0 20 20" fill="currentColor" style="color:var(--color-border-2);"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2h11a1 1 0 100-2H3zm0 4a1 1 0 000 2h5a1 1 0 000-2H3zm0 4a1 1 0 100 2h4a1 1 0 100-2H3z" clip-rule="evenodd"/></svg>
+                  <span>Loading request logs…</span>
+                </div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Pagination -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--color-border);">
+          <span class="t-small t-muted" id="pagination-info">Showing 0 of 0 records</span>
+          <div style="display:flex;gap:6px;" id="pagination-btns"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="detail-modal">
+  <div class="modal" style="max-width:580px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Request Detail</h2>
+      <button class="modal-close btn-icon btn-ghost" onclick="closeModal('detail-modal')">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/></svg>
+      </button>
+    </div>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+  // ── Auth guard ──
+  const token = localStorage.getItem('vv_admin_token');
+  if (!token) window.location.href = 'login.html';
+  document.getElementById('topbar-user').textContent = localStorage.getItem('vv_admin_user') || 'admin@videovault.com';
+
+  const API_BASE = 'https://localhost:7000/api';
+  const PAGE_SIZE = 15;
+  let allRows = [], filteredRows = [], currentPage = 1;
+
+  // ── Mock data (replace with real API call) ──
+  const STATUSES = ['success','success','success','success','failed','blocked'];
+  const PLATFORMS = ['YouTube','Facebook','TikTok','X (Twitter)','Instagram','Vimeo'];
+  function mockRows(n) {
+    const rows = [];
+    for (let i = 1; i <= n; i++) {
+      const s = STATUSES[Math.floor(Math.random()*STATUSES.length)];
+      const p = PLATFORMS[Math.floor(Math.random()*PLATFORMS.length)];
+      const d = new Date(Date.now() - Math.random()*86400000*3);
+      rows.push({ id: 1000+i, ts: d, ip: `192.168.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`,
+        platform: p, url: `https://www.${p.toLowerCase().replace(' ','')}.com/watch?v=abc${i}`,
+        status: s, duration: Math.floor(Math.random()*2000+100) + 'ms',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', errorMsg: s==='failed'?'Provider returned 403':'',
+      });
+    }
+    return rows.sort((a,b)=>b.ts-a.ts);
+  }
+
+  async function loadRequests() {
+    try {
+      // const res = await fetch(`${API_BASE}/admin/requests`, { headers:{ Authorization:`Bearer ${token}` }});
+      // allRows = (await res.json()).data;
+      allRows = mockRows(87);
+      updateStats();
+      applyFilters();
+    } catch(e) { showToast('Failed to load request logs','error'); }
+  }
+
+  function updateStats() {
+    const today = new Date().toDateString();
+    const todayRows = allRows.filter(r => r.ts.toDateString()===today);
+    document.getElementById('stat-total').textContent   = todayRows.length.toLocaleString();
+    document.getElementById('stat-success').textContent = todayRows.filter(r=>r.status==='success').length;
+    document.getElementById('stat-failed').textContent  = todayRows.filter(r=>r.status==='failed').length;
+    document.getElementById('stat-blocked').textContent = todayRows.filter(r=>r.status==='blocked').length;
+  }
+
+  function filterTable() { applyFilters(); }
+  function clearFilters() {
+    ['filter-search','filter-platform','filter-status','filter-date'].forEach(id=>{
+      const el = document.getElementById(id); if(el) el.value='';
+    });
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const search   = document.getElementById('filter-search').value.toLowerCase();
+    const platform = document.getElementById('filter-platform').value;
+    const status   = document.getElementById('filter-status').value;
+    const date     = document.getElementById('filter-date').value;
+    filteredRows = allRows.filter(r => {
+      if (search && !r.ip.includes(search) && !r.url.toLowerCase().includes(search)) return false;
+      if (platform && r.platform !== platform) return false;
+      if (status && r.status !== status) return false;
+      if (date && r.ts.toISOString().slice(0,10) !== date) return false;
+      return true;
+    });
+    currentPage = 1;
+    renderTable();
+    renderPagination();
+  }
+
+  const STATUS_BADGE = {
+    success: '<span class="badge badge-success">Success</span>',
+    failed:  '<span class="badge badge-error">Failed</span>',
+    blocked: '<span class="badge badge-warning">Blocked</span>',
+  };
+
+  function renderTable() {
+    const tbody = document.getElementById('requests-tbody');
+    const start = (currentPage-1)*PAGE_SIZE, end = start+PAGE_SIZE;
+    const page  = filteredRows.slice(start, end);
+    document.getElementById('pagination-info').textContent =
+      `Showing ${start+1}–${Math.min(end,filteredRows.length)} of ${filteredRows.length} records`;
+    if (!page.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--color-text-3);">No records match your filters.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = page.map(r => `
+      <tr>
+        <td style="color:var(--color-text-3);font-size:0.75rem;">#${r.id}</td>
+        <td style="white-space:nowrap;font-size:0.8125rem;">${r.ts.toLocaleString()}</td>
+        <td><code style="font-size:0.8rem;background:var(--color-surface-2);padding:2px 6px;border-radius:4px;">${r.ip}</code></td>
+        <td><span class="badge badge-platform">${r.platform}</span></td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.8rem;color:var(--color-text-2);" title="${r.url}">${r.url}</td>
+        <td>${STATUS_BADGE[r.status]||r.status}</td>
+        <td style="font-size:0.8rem;color:var(--color-text-3);">${r.duration}</td>
+        <td>
+          <button class="btn btn-ghost btn-sm" onclick='showDetail(${JSON.stringify(r).replace(/'/g,"&#39;")})'>View</button>
+        </td>
+      </tr>`).join('');
+  }
+
+  function renderPagination() {
+    const total = Math.ceil(filteredRows.length / PAGE_SIZE);
+    const container = document.getElementById('pagination-btns');
+    let html = '';
+    for (let i=1;i<=total;i++) {
+      if (i===1||i===total||Math.abs(i-currentPage)<=1) {
+        html += `<button class="btn btn-sm ${i===currentPage?'btn-primary':'btn-secondary'}" onclick="goPage(${i})">${i}</button>`;
+      } else if (Math.abs(i-currentPage)===2) {
+        html += `<span style="padding:0 4px;color:var(--color-text-3);">…</span>`;
+      }
+    }
+    container.innerHTML = html;
+  }
+
+  function goPage(p) { currentPage=p; renderTable(); renderPagination(); }
+
+  function showDetail(r) {
+    document.getElementById('detail-content').innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div><div class="form-label" style="margin-bottom:4px;">Request ID</div><div>#${r.id}</div></div>
+          <div><div class="form-label" style="margin-bottom:4px;">Status</div>${STATUS_BADGE[r.status]||r.status}</div>
+          <div><div class="form-label" style="margin-bottom:4px;">Timestamp</div><div style="font-size:0.875rem;">${new Date(r.ts).toLocaleString()}</div></div>
+          <div><div class="form-label" style="margin-bottom:4px;">Duration</div><div>${r.duration}</div></div>
+          <div><div class="form-label" style="margin-bottom:4px;">IP Address</div><code style="font-size:0.875rem;">${r.ip}</code></div>
+          <div><div class="form-label" style="margin-bottom:4px;">Platform</div><span class="badge badge-platform">${r.platform}</span></div>
+        </div>
+        <div><div class="form-label" style="margin-bottom:4px;">URL</div>
+          <div style="word-break:break-all;font-size:0.875rem;background:var(--color-surface-2);padding:10px 12px;border-radius:8px;">${r.url}</div>
+        </div>
+        <div><div class="form-label" style="margin-bottom:4px;">User Agent</div>
+          <div style="font-size:0.8rem;color:var(--color-text-2);">${r.userAgent}</div>
+        </div>
+        ${r.errorMsg ? `<div class="alert alert-error"><span>${r.errorMsg}</span></div>` : ''}
+        <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--color-border);">
+          <button class="btn btn-danger btn-sm" onclick="blockIp('${r.ip}')">Block IP</button>
+          <button class="btn btn-secondary btn-sm" onclick="closeModal('detail-modal')">Close</button>
+        </div>
+      </div>`;
+    document.getElementById('detail-modal').classList.add('open');
+  }
+
+  function blockIp(ip) {
+    showToast(`IP ${ip} has been flagged for review.`, 'success');
+    closeModal('detail-modal');
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function exportCsv() {
+    const rows = [['ID','Timestamp','IP','Platform','URL','Status','Duration']];
+    filteredRows.forEach(r => rows.push([r.id, r.ts.toLocaleString(), r.ip, r.platform, r.url, r.status, r.duration]));
+    const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a = document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+    a.download='requests.csv'; a.click();
+  }
+
+  function showToast(msg, type='success') {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    const icon = type==='success'
+      ? `<svg class="toast-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`
+      : `<svg class="toast-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>`;
+    t.className=`toast toast-${type}`; t.innerHTML=icon+`<span>${msg}</span>`;
+    c.appendChild(t); setTimeout(()=>{ t.classList.add('removing'); setTimeout(()=>t.remove(),300); },3500);
+  }
+
+  function adminLogout() { localStorage.removeItem('vv_admin_token'); window.location.href='login.html'; }
+
+  document.getElementById('sidebar-toggle').addEventListener('click', ()=>{
+    document.getElementById('admin-sidebar').classList.toggle('open');
+  });
+
+  loadRequests();
+</script>
+</body>
+</html>

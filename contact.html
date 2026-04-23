@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — VideoVault</title>
+  <meta name="description" content="Get in touch with the VideoVault team.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M3.5 4.5A1.5 1.5 0 015 3h10a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0115 17H5a1.5 1.5 0 01-1.5-1.5v-11zM8.5 8v4l3.5-2-3.5-2z"/></svg></div>
+      VideoVault
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html" class="active">Contact</a>
+    </nav>
+    <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Contact</span></nav>
+      <h1 class="page-hero-title t-display">Get In Touch</h1>
+      <p class="page-hero-desc">Questions, feedback, or a DMCA notice? We're here to help.</p>
+    </div>
+  </div>
+
+  <div class="container section-sm">
+    <div class="contact-grid">
+      <!-- Form -->
+      <div>
+        <div class="card contact-form-card">
+          <h2 class="t-heading" style="margin-bottom:24px;">Send a Message</h2>
+          <form id="contact-form" novalidate>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+              <div class="form-group">
+                <label class="form-label" for="name">Full Name</label>
+                <input id="name" name="name" type="text" class="form-input" placeholder="Jane Smith" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input id="email" name="email" type="email" class="form-input" placeholder="jane@example.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label class="form-label" for="subject">Subject</label>
+              <select id="subject" name="subject" class="form-input" required>
+                <option value="">Select a subject…</option>
+                <option value="general">General Inquiry</option>
+                <option value="technical">Technical Issue</option>
+                <option value="dmca">DMCA / Legal</option>
+                <option value="abuse">Report Abuse</option>
+                <option value="business">Business Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:20px;">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" name="message" class="form-input" rows="5" placeholder="Describe your question or issue…" required style="resize:vertical;"></textarea>
+            </div>
+            <div class="captcha-placeholder" style="margin-bottom:20px;">
+              <div class="captcha-check"></div>
+              <span class="captcha-label">I'm not a robot</span>
+              <span class="captcha-logo">reCAPTCHA</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M3.105 2.289a.75.75 0 00-.826.95l1.414 4.925A1.5 1.5 0 005.135 9.25h6.115a.75.75 0 010 1.5H5.135a1.5 1.5 0 00-1.442 1.086l-1.414 4.926a.75.75 0 00.826.95 28.896 28.896 0 0015.293-7.154.75.75 0 000-1.115A28.897 28.897 0 003.105 2.289z"/></svg>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Info sidebar -->
+      <aside class="contact-info">
+        <div class="card" style="padding:24px;margin-bottom:20px;">
+          <h3 class="t-label" style="margin-bottom:16px;color:var(--color-text-3);">Contact Details</h3>
+          <div class="info-block">
+            <div class="info-label">General Support</div>
+            <div class="info-value"><a href="mailto:support@videovault.example.com" style="color:var(--color-accent);">support@videovault.example.com</a></div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">Legal & DMCA</div>
+            <div class="info-value"><a href="mailto:legal@videovault.example.com" style="color:var(--color-accent);">legal@videovault.example.com</a></div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">Response Time</div>
+            <div class="info-value">Within 1–2 business days</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:24px;background:var(--color-accent-lt);border-color:rgba(212,84,26,.2);">
+          <h3 style="font-size:0.9375rem;margin-bottom:8px;">Before You Contact Us</h3>
+          <p class="t-small" style="color:var(--color-text-2);margin-bottom:12px;">Check our FAQ — most common questions are answered there.</p>
+          <a href="faq.html" class="btn btn-secondary btn-sm">Browse FAQ →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span class="footer-bottom-left">© 2025 VideoVault.</span>
+      <div class="footer-bottom-right"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="dmca.html">DMCA</a></div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — VideoVault</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body style="background:var(--color-dark-bg);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
+
+<div style="width:100%;max-width:420px;">
+  <!-- Logo -->
+  <div style="text-align:center;margin-bottom:32px;">
+    <a href="../index.html" style="display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.4rem;color:var(--color-dark-text);text-decoration:none;">
+      <div class="logo-icon"><svg viewBox="0 0 20 20" fill="white"><path d="M3.5 4.5A1.5 1.5 0 015 3h10a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0115 17H5a1.5 1.5 0 01-1.5-1.5v-11zM8.5 8v4l3.5-2-3.5-2z"/></svg></div>
+      VideoVault
+    </a>
+    <p style="color:rgba(240,237,230,.4);font-size:0.875rem;margin-top:8px;">Admin Panel</p>
+  </div>
+
+  <div class="card card-elevated" style="padding:36px;">
+    <h1 style="font-size:1.4rem;margin-bottom:6px;">Sign In</h1>
+    <p class="t-small t-muted" style="margin-bottom:28px;">Enter your admin credentials to access the dashboard.</p>
+
+    <div id="login-error" class="alert alert-error hidden" style="margin-bottom:20px;" role="alert">
+      <svg class="alert-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd"/></svg>
+      <span id="login-error-msg">Invalid credentials. Please try again.</span>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group" style="margin-bottom:18px;">
+        <label class="form-label" for="admin-email">Email Address</label>
+        <input id="admin-email" name="email" type="email" class="form-input" placeholder="admin@videovault.com" autocomplete="email" required>
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label" for="admin-password">
+          Password
+          <a href="#" style="float:right;font-size:0.8rem;font-weight:400;color:var(--color-accent);">Forgot password?</a>
+        </label>
+        <div style="position:relative;">
+          <input id="admin-password" name="password" type="password" class="form-input" placeholder="••••••••" autocomplete="current-password" required style="padding-right:44px;">
+          <button type="button" id="toggle-pw" aria-label="Toggle password visibility" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--color-text-3);transition:color var(--transition-fast);">
+            <svg id="eye-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.186A10.004 10.004 0 0110 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0110 17c-4.257 0-7.893-2.66-9.336-6.41zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <label class="checkbox-wrap">
+          <input type="checkbox" id="remember-me">
+          <span class="checkbox-label">Keep me signed in</span>
+        </label>
+      </div>
+      <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%;">
+        <span class="btn-text">Sign In</span>
+        <span class="btn-spinner" role="status" aria-label="Signing in…"></span>
+      </button>
+    </form>
+  </div>
+
+  <p style="text-align:center;margin-top:20px;font-size:0.8125rem;color:rgba(240,237,230,.3);">
+    <a href="../index.html" style="color:rgba(240,237,230,.4);transition:color var(--transition-fast);" onmouseover="this.style.color='rgba(240,237,230,.8)'" onmouseout="this.style.color='rgba(240,237,230,.4)'">← Back to VideoVault</a>
+  </p>
+</div>
+
+<script>
+// Toggle password visibility
+document.getElementById('toggle-pw').addEventListener('click', () => {
+  const pw = document.getElementById('admin-password');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+});
+
+// Login form submit (demo — real auth via API)
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('login-btn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  const email = document.getElementById('admin-email').value.trim();
+  const password = document.getElementById('admin-password').value;
+
+  // Simulate API call
+  await new Promise(r => setTimeout(r, 1200));
+
+  // Demo: admin@videovault.com / admin123
+  if (email === 'admin@videovault.com' && password === 'admin123') {
+    sessionStorage.setItem('vv_admin_auth', 'true');
+    sessionStorage.setItem('vv_admin_user', email);
+    window.location.href = 'dashboard.html';
+  } else {
+    document.getElementById('login-error').classList.remove('hidden');
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

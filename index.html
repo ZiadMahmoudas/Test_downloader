@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VideoVault — Download Videos Responsibly</title>
+  <meta name="description" content="VideoVault lets you fetch video information and export options from supported platforms. Fast, clean, and compliance-aware.">
+  <meta property="og:title" content="VideoVault — Download Videos Responsibly">
+  <meta property="og:description" content="Fetch video info and download options from YouTube, TikTok, Facebook, and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://videovault.example.com/">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://videovault.example.com/">
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Schema.org FAQ structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "VideoVault",
+    "description": "Compliance-aware video information and export tool",
+    "url": "https://videovault.example.com",
+    "applicationCategory": "MultimediaApplication"
+  }
+  </script>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header" role="banner">
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="VideoVault Home">
+      <div class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="white"><path d="M3.5 4.5A1.5 1.5 0 015 3h10a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0115 17H5a1.5 1.5 0 01-1.5-1.5v-11zM8.5 8v4l3.5-2-3.5-2z"/></svg>
+      </div>
+      VideoVault
+    </a>
+    <nav class="nav-links" role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="#url-form" class="nav-cta">Try It Free</a>
+    </nav>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══ AD SLOT — Leaderboard Top ═══ -->
+<div class="container" style="padding-top:16px;">
+  <div class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">Advertisement</div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="section-eyebrow">Free & Open</div>
+      <h1 id="hero-title" class="t-hero hero-title">
+        Fetch video info<br>
+        <span class="accent-text t-italic">the right way.</span>
+      </h1>
+      <p class="hero-desc">
+        Paste any supported video URL to retrieve metadata, thumbnails, and available export options.
+        Fast, clean, and built with compliance in mind.
+      </p>
+
+      <!-- ── URL FORM ── -->
+      <form id="url-form" novalidate aria-label="Video URL processor">
+        <div class="url-box" role="group" aria-label="URL input area">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="var(--color-text-3)" aria-hidden="true"><path d="M12.232 4.232a2.5 2.5 0 013.536 3.536l-1.225 1.224a.75.75 0 001.061 1.06l1.224-1.224a4 4 0 00-5.656-5.656l-3 3a4 4 0 00.225 5.865.75.75 0 00.977-1.138 2.5 2.5 0 01-.142-3.667l3-3z"/><path d="M11.603 7.963a.75.75 0 00-.977 1.138 2.5 2.5 0 01.142 3.667l-3 3a2.5 2.5 0 01-3.536-3.536l1.225-1.224a.75.75 0 00-1.061-1.06l-1.224 1.224a4 4 0 005.656 5.656l3-3a4 4 0 00-.225-5.865z"/></svg>
+          <input
+            id="url-input"
+            type="url"
+            class="url-box-input"
+            placeholder="Paste a YouTube, TikTok, Facebook, or Twitter video URL…"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="Video URL"
+            aria-describedby="url-hint"
+          >
+          <div class="url-box-actions">
+            <button type="button" id="url-clear" class="url-clear-btn hidden" aria-label="Clear input">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"/></svg>
+            </button>
+            <button type="submit" id="url-submit" class="url-submit-btn" aria-label="Fetch video info">
+              <span class="btn-text">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.25 13.25a.75.75 0 001.5 0V4.636l2.955 3.129a.75.75 0 001.09-1.03l-4.25-4.5a.75.75 0 00-1.09 0l-4.25 4.5a.75.75 0 101.09 1.03L9.25 4.636v8.614z"/><path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z"/></svg>
+                Fetch Video Info
+              </span>
+              <span class="btn-spinner" role="status" aria-label="Loading"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Platform hint -->
+        <div id="platform-hint" class="hidden" style="margin-top:8px;padding:0 4px;"></div>
+
+        <!-- Consent checkbox -->
+        <div class="consent-row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="consent-checkbox" required>
+            <span class="checkbox-label">
+              I confirm that I own this content or have explicit permission to access and process it.
+              I agree to the <a href="terms.html">Terms of Use</a>.
+            </span>
+          </label>
+        </div>
+
+        <!-- CAPTCHA placeholder -->
+        <div class="captcha-placeholder" role="none" aria-label="CAPTCHA verification placeholder">
+          <div class="captcha-check"></div>
+          <span class="captcha-label">I'm not a robot</span>
+          <span class="captcha-logo">reCAPTCHA</span>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-row">
+          <p class="disclaimer-text" id="url-hint">
+            VideoVault does not host any videos. Users are solely responsible for ensuring they have the legal right to download content.
+            See our <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms of Use</a>, and <a href="dmca.html">DMCA Notice</a>.
+          </p>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULT SECTION (populated by JS) ═══ -->
+<section id="result-section" class="section-sm hidden" aria-live="polite" aria-atomic="true"></section>
+<section id="error-section" class="section-sm hidden" aria-live="polite" aria-atomic="true"></section>
+
+<!-- ═══ TRUST STRIP ═══ -->
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-badge">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>
+      Secure HTTPS
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.661 2.237a.531.531 0 01.678 0 11.947 11.947 0 007.078 2.749.5.5 0 01.479.49v.eset.reset.reset2.5c0 5.638-3.582 10.526-8.65 12.374a.499.499 0 01-.342 0C3.582 18.026 0 13.138 0 7.5V4.976a.5.5 0 01.479-.49 11.947 11.947 0 007.078-2.749zm4.196 5.954a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+      DMCA Compliant
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+      No Ads on Downloads
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zM6 8a2 2 0 11-4 0 2 2 0 014 0zM1.49 15.326a.78.78 0 01-.358-.442 3 3 0 014.308-3.516 6.484 6.484 0 00-1.905 3.959c-.023.222-.014.442.025.654a4.97 4.97 0 01-2.07-.655zM16.44 15.98a4.97 4.97 0 002.07-.654.78.78 0 00.357-.442 3 3 0 00-4.308-3.517 6.484 6.484 0 011.907 3.96 2.32 2.32 0 01-.026.654zM18 8a2 2 0 11-4 0 2 2 0 014 0zM5.304 16.19a.844.844 0 01-.277-.71 5 5 0 019.947 0 .843.843 0 01-.277.71A6.975 6.975 0 0110 18a6.974 6.974 0 01-4.696-1.81z"/></svg>
+      No Login Required
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z" clip-rule="evenodd"/></svg>
+      Fast Results
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AD SLOT — Mid Page ═══ -->
+<div class="container" style="padding-top:48px;">
+  <div class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">Advertisement</div>
+</div>
+
+<!-- ═══ SUPPORTED PLATFORMS ═══ -->
+<section class="section" aria-labelledby="platforms-heading">
+  <div class="container">
+    <div class="section-header text-center" data-anim>
+      <div class="section-eyebrow">Integrations</div>
+      <h2 id="platforms-heading" class="section-title t-display">Supported Platforms</h2>
+      <p class="section-desc t-subhead">
+        We support a growing list of platforms. Each provider can be enabled or disabled independently.
+      </p>
+    </div>
+    <div class="platforms-grid" data-anim>
+
+      <div class="platform-card" itemscope itemtype="https://schema.org/Service">
+        <div class="platform-icon" style="background:#FF000015;" aria-hidden="true">▶</div>
+        <span class="platform-name" itemprop="name">YouTube</span>
+        <span class="platform-status">Active</span>
+      </div>
+
+      <div class="platform-card" itemscope itemtype="https://schema.org/Service">
+        <div class="platform-icon" style="background:#1877F215;" aria-hidden="true">f</div>
+        <span class="platform-name" itemprop="name">Facebook</span>
+        <span class="platform-status">Active</span>
+      </div>
+
+      <div class="platform-card" itemscope itemtype="https://schema.org/Service">
+        <div class="platform-icon" style="background:#01010115;" aria-hidden="true">♪</div>
+        <span class="platform-name" itemprop="name">TikTok</span>
+        <span class="platform-status">Active</span>
+      </div>
+
+      <div class="platform-card" itemscope itemtype="https://schema.org/Service">
+        <div class="platform-icon" style="background:#00000010;" aria-hidden="true">𝕏</div>
+        <span class="platform-name" itemprop="name">X / Twitter</span>
+        <span class="platform-status">Active</span>
+      </div>
+
+      <div class="platform-card" itemscope itemtype="https://schema.org/Service">
+        <div class="platform-icon" style="background:#E1306C15;" aria-hidden="true">◎</div>
+        <span class="platform-name" itemprop="name">Instagram</span>
+        <span class="platform-status">Active</span>
+      </div>
+
+      <div class="platform-card" itemscope itemtype="https://schema.org/Service">
+        <div class="platform-icon" style="background:#1AB7EA15;" aria-hidden="true">V</div>
+        <span class="platform-name" itemprop="name">Vimeo</span>
+        <span class="platform-status">Active</span>
+      </div>
+
+    </div>
+    <p class="t-small t-muted text-center" style="margin-top:24px;">
+      More platforms coming soon. Providers can be toggled in admin settings.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section" style="background:var(--color-surface-2);" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-header text-center" data-anim>
+      <div class="section-eyebrow">Simple Process</div>
+      <h2 id="how-heading" class="section-title t-display">How It Works</h2>
+      <p class="section-desc t-subhead">Three steps, no account required.</p>
+    </div>
+    <div class="steps-grid" data-anim>
+
+      <div class="step-card">
+        <div class="step-number" aria-hidden="true">1</div>
+        <h3 class="step-title">Paste Your URL</h3>
+        <p class="step-desc">Copy the link from any supported platform and paste it in the box above.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number" aria-hidden="true">2</div>
+        <h3 class="step-title">Confirm Permissions</h3>
+        <p class="step-desc">Check the consent box to confirm you have the right to access and process this content.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number" aria-hidden="true">3</div>
+        <h3 class="step-title">Choose Format</h3>
+        <p class="step-desc">Review the available quality and format options, then select your preferred download.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number" aria-hidden="true">4</div>
+        <h3 class="step-title">Get Your File</h3>
+        <p class="step-desc">Your file is prepared and downloaded directly — no storage on our servers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AD SLOT — Between Sections ═══ -->
+<div class="container" style="padding-top:48px;">
+  <div class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">Advertisement</div>
+</div>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-header text-center" data-anim>
+      <div class="section-eyebrow">Questions</div>
+      <h2 id="faq-heading" class="section-title t-display">Frequently Asked</h2>
+    </div>
+    <div class="faq-list" style="max-width:720px;margin:0 auto;" itemscope itemtype="https://schema.org/FAQPage" data-anim>
+
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-trigger" aria-expanded="false">
+          <span itemprop="name">Is VideoVault free to use?</span>
+          <span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8.75 3.75a.75.75 0 00-1.5 0v3.5h-3.5a.75.75 0 000 1.5h3.5v3.5a.75.75 0 001.5 0v-3.5h3.5a.75.75 0 000-1.5h-3.5v-3.5z"/></svg></span>
+        </button>
+        <div class="faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Yes, VideoVault is completely free for personal use. We are supported by non-intrusive display advertising.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-trigger" aria-expanded="false">
+          <span itemprop="name">Does VideoVault store my downloaded files?</span>
+          <span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8.75 3.75a.75.75 0 00-1.5 0v3.5h-3.5a.75.75 0 000 1.5h3.5v3.5a.75.75 0 001.5 0v-3.5h3.5a.75.75 0 000-1.5h-3.5v-3.5z"/></svg></span>
+        </button>
+        <div class="faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">No. VideoVault does not store, cache, or host any media files. Downloads go directly from the source platform to your device. We only log the request metadata (URL, platform, timestamp) for security and compliance purposes.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-trigger" aria-expanded="false">
+          <span itemprop="name">Can I download copyrighted content?</span>
+          <span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8.75 3.75a.75.75 0 00-1.5 0v3.5h-3.5a.75.75 0 000 1.5h3.5v3.5a.75.75 0 001.5 0v-3.5h3.5a.75.75 0 000-1.5h-3.5v-3.5z"/></svg></span>
+        </button>
+        <div class="faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">You may only download content you own, have created, or have explicit permission to download. Downloading copyrighted content without permission may violate the platform's Terms of Service and applicable law. You are solely responsible for your use of this tool.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-trigger" aria-expanded="false">
+          <span itemprop="name">Which video quality options are available?</span>
+          <span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8.75 3.75a.75.75 0 00-1.5 0v3.5h-3.5a.75.75 0 000 1.5h3.5v3.5a.75.75 0 001.5 0v-3.5h3.5a.75.75 0 000-1.5h-3.5v-3.5z"/></svg></span>
+        </button>
+        <div class="faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Available quality options depend on what the source platform provides. We display all formats returned by the provider, which can include 144p up to 4K where available, along with audio-only options.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-trigger" aria-expanded="false">
+          <span itemprop="name">How do I report a DMCA violation?</span>
+          <span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8.75 3.75a.75.75 0 00-1.5 0v3.5h-3.5a.75.75 0 000 1.5h3.5v3.5a.75.75 0 001.5 0v-3.5h3.5a.75.75 0 000-1.5h-3.5v-3.5z"/></svg></span>
+        </button>
+        <div class="faq-body" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">Please use our <a href="dmca.html">DMCA Notice page</a> to submit a takedown request. We take all notices seriously and respond promptly.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center" style="margin-top:32px;">
+      <a href="faq.html" class="btn btn-secondary">View All FAQs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BLOG PREVIEW ═══ -->
+<section class="section" style="background:var(--color-surface-2);" aria-labelledby="blog-heading">
+  <div class="container">
+    <div class="section-header flex-between" data-anim>
+      <div>
+        <div class="section-eyebrow">Resources</div>
+        <h2 id="blog-heading" class="section-title t-display">From the Blog</h2>
+      </div>
+      <a href="blog.html" class="btn btn-secondary">View All Posts</a>
+    </div>
+    <div class="blog-grid" data-anim>
+
+      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="blog-card-img" aria-hidden="true">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,var(--color-accent-lt),var(--color-surface-2));"></div>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Legal</span>
+            <span class="blog-card-date" itemprop="datePublished">June 12, 2025</span>
+          </div>
+          <h3 class="blog-card-title" itemprop="headline"><a href="blog.html">Understanding Fair Use: When Can You Legally Download a Video?</a></h3>
+          <p class="blog-card-excerpt" itemprop="description">A plain-language breakdown of fair use doctrine and what it means for content you want to archive or repurpose.</p>
+          <div class="blog-card-footer">
+            <span class="t-xs t-muted" itemprop="author">Editorial Team</span>
+            <a href="blog.html" class="blog-read-more">Read more →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="blog-card-img" aria-hidden="true">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,var(--color-info-lt),var(--color-surface-2));"></div>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Guide</span>
+            <span class="blog-card-date" itemprop="datePublished">May 28, 2025</span>
+          </div>
+          <h3 class="blog-card-title" itemprop="headline"><a href="blog.html">How to Archive Your Own Social Media Videos</a></h3>
+          <p class="blog-card-excerpt" itemprop="description">A step-by-step guide to safely backing up content you've created on YouTube, TikTok, and Instagram.</p>
+          <div class="blog-card-footer">
+            <span class="t-xs t-muted" itemprop="author">Tech Editor</span>
+            <a href="blog.html" class="blog-read-more">Read more →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
+        <div class="blog-card-img" aria-hidden="true">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,var(--color-success-lt),var(--color-surface-2));"></div>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Privacy</span>
+            <span class="blog-card-date" itemprop="datePublished">May 10, 2025</span>
+          </div>
+          <h3 class="blog-card-title" itemprop="headline"><a href="blog.html">What Data Do Video Downloaders Collect?</a></h3>
+          <p class="blog-card-excerpt" itemprop="description">We break down what information is typically collected when you use a video download service — and how VideoVault approaches privacy.</p>
+          <div class="blog-card-footer">
+            <span class="t-xs t-muted" itemprop="author">Privacy Team</span>
+            <a href="blog.html" class="blog-read-more">Read more →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AD SLOT — Pre-Footer ═══ -->
+<div class="container" style="padding:48px 0 0;">
+  <div class="ad-slot ad-slot-leaderboard" aria-label="Advertisement">Advertisement</div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="white"><path d="M3.5 4.5A1.5 1.5 0 015 3h10a1.5 1.5 0 011.5 1.5v11A1.5 1.5 0 0115 17H5a1.5 1.5 0 01-1.5-1.5v-11zM8.5 8v4l3.5-2-3.5-2z"/></svg>
+          </div>
+          VideoVault
+        </div>
+        <p>A compliance-aware video information and export tool. We believe in responsible technology that respects creators and the law.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Product</div>
+        <nav class="footer-links" aria-label="Product navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="blog.html">Blog</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <nav class="footer-links" aria-label="Legal navigation">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="dmca.html">DMCA Notice</a>
+          <a href="contact.html">Report Abuse</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Platforms</div>
+        <nav class="footer-links" aria-label="Platforms navigation">
+          <a href="#">YouTube</a>
+          <a href="#">Facebook</a>
+          <a href="#">TikTok</a>
+          <a href="#">X / Twitter</a>
+          <a href="#">Instagram</a>
+          <a href="#">Vimeo</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-bottom-left">© 2025 VideoVault. All rights reserved.</span>
+      <div class="footer-bottom-right">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="dmca.html">DMCA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
